@@ -30,73 +30,78 @@ public class EquipmentController : ControllerBase
             return StatusCode(500, ex.InnerException?.Message ?? ex.Message);
         }
     }
+
+ [HttpGet]
+    public ActionResult<IEnumerable<Equipment>> GetAllEquipment()
+    {
+        try
+        {
+            return Ok(equipmentRepository.GetAllEquipment());
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.InnerException?.Message ?? ex.Message);
+        }
+    }
+
+    [HttpGet("{equipmentID}")]
+    public ActionResult<Equipment> GetEquipmentById(int equipmentID)
+    {
+        try
+        {
+            var equipment = equipmentRepository.GetEquipmentById(equipmentID);
+            if (equipment == null)
+                return NotFound();
+            return Ok(equipment);
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.InnerException?.Message ?? ex.Message);
+        }
+    }
+
+    [HttpGet("location/{locationID}")]
+    public ActionResult<IEnumerable<Equipment>> GetEquipmentByLocation(int locationID)
+    {
+        try
+        {
+            var equipment = equipmentRepository.GetEquipmentByLocation(locationID);
+            if (!equipment.Any())
+                return NotFound();
+            return Ok(equipment);
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.InnerException?.Message ?? ex.Message);
+        }
+    }
+
+    [HttpGet("unassigned")]
+    public ActionResult<IEnumerable<Equipment>> GetUnassignedEquipment()
+    {
+        try
+        {
+            return Ok(equipmentRepository.GetUnassignedEquipment());
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.InnerException?.Message ?? ex.Message);
+        }
+    }
+
+    [HttpPut("{equipmentID}/status")]
+    public ActionResult<Equipment> ChangeEquipmentStatusByID(int equipmentID, [FromBody] EquipmentStatusUpdateRequest request)
+    {
+        try
+        {
+            var equipment = equipmentRepository.ChangeEquipmentStatus(equipmentID, request);
+            if (equipment == null)
+                return NotFound();
+            return Ok(equipment);
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.InnerException?.Message ?? ex.Message);
+        }
+    }
 }
-
-//     [HttpGet]
-//     public ActionResult<IEnumerable<Equipment>> GetAllEquipment()
-//     {
-//         try
-//         {
-//             return Ok(iTAssetDbcontext.Equipment.ToList());
-//         }
-//         catch (Exception ex)
-//         {
-//             return StatusCode(500, ex.Message);
-//         }
-//     }
-
-//     [HttpGet("{equipmentID}")]
-//     public ActionResult<Equipment> GetEquipmentById(int equipmentID)
-//     {
-//         var equipment = iTAssetDbcontext.Equipment.Find(equipmentID);
-//         if (equipment == null)
-//             return NotFound();
-//         return Ok(equipment);
-//     }
-
-//     [HttpGet("/equipment/location/{locationID}")]
-//     public ActionResult<Equipment> GetEquipmentByLocation(int locationID)
-//     {
-//         var equipment = iTAssetDbcontext.Equipment.Find(locationID);
-//         if (equipment == null)
-//             return NotFound();
-//         return Ok(equipment);
-//     }
-
-// [HttpGet("unassigned")]
-// public ActionResult<IEnumerable<Equipment>> GetEquipmentWithoutLocation()
-// {
-//     try
-//     {
-//         var unassigned = iTAssetDbcontext.Equipment
-//             .Where(e => e.LocationID == null)
-//             .ToList();
-
-//         return Ok(unassigned);
-//     }
-//     catch (Exception ex)
-//     {
-//         return StatusCode(500, ex.Message);
-//     }
-// }
-
-//     [HttpPut("{equipmentID}/status")]
-//     public ActionResult<Equipment> ChangeEquipmentStatusByID(int equipmentID, [FromBody] EquipmentStatusUpdateRequest request)
-//     {
-//         try
-//         {
-//             var equipment = iTAssetDbcontext.Equipment.Find(equipmentID);
-//             if (equipment == null)
-//                 return NotFound();
-
-//             equipment.EquipmentStatusID = request.EquipmentStatusID;
-//             iTAssetDbcontext.SaveChanges();
-
-//             return Ok(equipment);
-//         }
-//         catch (Exception ex)
-//         {
-//             return StatusCode(500, ex.Message);
-//         }
-//     }
-// }

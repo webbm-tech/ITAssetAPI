@@ -9,8 +9,57 @@ public class EquipmentRepository
         this.iTAssetDbcontext = context;
     }
 
+    public List<Equipment> GetAllEquipment()
+    {
+        return iTAssetDbcontext.Equipment
+            .Include(e => e.EquipmentType)
+            .Include(e => e.EquipmentBrand)
+            .Include(e => e.EquipmentStatus)
+            .Include(e => e.Location)
+                .ThenInclude(l => l.Building)
+            .Include(e => e.Location)
+                .ThenInclude(l => l.RoomType)
+            .ToList();
+    }
 
-        public Equipment CreateEquipment(EquipmentCreateRequest request)
+    public Equipment? GetEquipmentById(int equipmentID)
+    {
+        return iTAssetDbcontext.Equipment
+            .Include(e => e.EquipmentType)
+            .Include(e => e.EquipmentBrand)
+            .Include(e => e.EquipmentStatus)
+            .Include(e => e.Location)
+                .ThenInclude(l => l.Building)
+            .Include(e => e.Location)
+                .ThenInclude(l => l.RoomType)
+            .FirstOrDefault(e => e.EquipmentID == equipmentID);
+    }
+
+    public List<Equipment> GetEquipmentByLocation(int locationID)
+    {
+        return iTAssetDbcontext.Equipment
+            .Include(e => e.EquipmentType)
+            .Include(e => e.EquipmentBrand)
+            .Include(e => e.EquipmentStatus)
+            .Include(e => e.Location)
+                .ThenInclude(l => l.Building)
+            .Include(e => e.Location)
+                .ThenInclude(l => l.RoomType)
+            .Where(e => e.LocationID == locationID)
+            .ToList();
+    }
+
+    public List<Equipment> GetUnassignedEquipment()
+    {
+        return iTAssetDbcontext.Equipment
+            .Include(e => e.EquipmentType)
+            .Include(e => e.EquipmentBrand)
+            .Include(e => e.EquipmentStatus)
+            .Where(e => e.LocationID == null)
+            .ToList();
+    }
+
+    public Equipment CreateEquipment(EquipmentCreateRequest request)
     {
         Equipment equipment = new Equipment();
         equipment.EquipmentName = request.EquipmentName;
@@ -27,5 +76,23 @@ public class EquipmentRepository
         iTAssetDbcontext.SaveChanges();
 
         return equipment;
-        }
+    }
+
+    public Equipment? ChangeEquipmentStatus(int equipmentID, EquipmentStatusUpdateRequest request)
+    {
+        var equipment = iTAssetDbcontext.Equipment
+            .Include(e => e.EquipmentType)
+            .Include(e => e.EquipmentBrand)
+            .Include(e => e.EquipmentStatus)
+            .Include(e => e.Location)
+            .FirstOrDefault(e => e.EquipmentID == equipmentID);
+
+        if (equipment == null)
+            return null;
+
+        equipment.EquipmentStatusID = request.EquipmentStatusID;
+        iTAssetDbcontext.SaveChanges();
+
+        return equipment;
+    }
 }
