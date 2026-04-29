@@ -81,10 +81,6 @@ public class EquipmentRepository
     public Equipment? ChangeEquipmentStatus(int equipmentID, EquipmentStatusUpdateRequest request)
     {
         var equipment = iTAssetDbcontext.Equipment
-            .Include(e => e.EquipmentType)
-            .Include(e => e.EquipmentBrand)
-            .Include(e => e.EquipmentStatus)
-            .Include(e => e.Location)
             .FirstOrDefault(e => e.EquipmentID == equipmentID);
 
         if (equipment == null)
