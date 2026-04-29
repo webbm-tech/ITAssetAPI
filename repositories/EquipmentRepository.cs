@@ -11,7 +11,7 @@ public class EquipmentRepository
 
     public List<Equipment> GetAllEquipment()
     {
-        return iTAssetDbcontext.Equipment
+        var equipment = iTAssetDbcontext.Equipment
             .Include(e => e.EquipmentType)
             .Include(e => e.EquipmentBrand)
             .Include(e => e.EquipmentStatus)
@@ -20,11 +20,16 @@ public class EquipmentRepository
             .Include(e => e.Location)
                 .ThenInclude(l => l.RoomType)
             .ToList();
+
+        if (!equipment.Any())
+            throw new EntityNotFoundException("No equipment records were found.");
+
+        return equipment;
     }
 
-    public Equipment? GetEquipmentById(int equipmentID)
+    public Equipment GetEquipmentById(int equipmentID)
     {
-        return iTAssetDbcontext.Equipment
+        var equipment = iTAssetDbcontext.Equipment
             .Include(e => e.EquipmentType)
             .Include(e => e.EquipmentBrand)
             .Include(e => e.EquipmentStatus)
@@ -33,11 +38,17 @@ public class EquipmentRepository
             .Include(e => e.Location)
                 .ThenInclude(l => l.RoomType)
             .FirstOrDefault(e => e.EquipmentID == equipmentID);
-    }
+
+        if (equipment == null)
+            throw new EntityNotFoundException($"Equipment with ID {equipmentID} was not found.");
+
+        return equipment;
+    }        
+        
 
     public List<Equipment> GetEquipmentByLocation(int locationID)
     {
-        return iTAssetDbcontext.Equipment
+        var equipment = iTAssetDbcontext.Equipment
             .Include(e => e.EquipmentType)
             .Include(e => e.EquipmentBrand)
             .Include(e => e.EquipmentStatus)
@@ -47,16 +58,26 @@ public class EquipmentRepository
                 .ThenInclude(l => l.RoomType)
             .Where(e => e.LocationID == locationID)
             .ToList();
+
+        if (!equipment.Any())
+            throw new EntityNotFoundException($"No equipment found at Location ID {locationID}.");
+
+        return equipment;
     }
 
     public List<Equipment> GetUnassignedEquipment()
     {
-        return iTAssetDbcontext.Equipment
+        var equipment = iTAssetDbcontext.Equipment
             .Include(e => e.EquipmentType)
             .Include(e => e.EquipmentBrand)
             .Include(e => e.EquipmentStatus)
             .Where(e => e.LocationID == null)
             .ToList();
+    
+        if (!equipment.Any())
+            throw new EntityNotFoundException($"All equipment has been assigned.");
+        
+        return equipment;
     }
 
     public Equipment CreateEquipment(EquipmentCreateRequest request)

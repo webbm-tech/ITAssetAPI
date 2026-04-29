@@ -16,11 +16,18 @@ public class LocationController : ControllerBase
     /// <returns> IEnumberable containing all locations</returns>
     [HttpGet]
     public ActionResult<IEnumerable<Location>> GetAllLocations()
-    {
-        return Ok(
-            locationRepository.GetLocations()
-        );
+    {   try
+        {
+            return Ok(
+                locationRepository.GetLocations()
+            );
+        }
+        catch(EntityNotFoundException ex)
+        {
+            return NotFound(ex.Message);
+        }
     }
+    
 
     /// <summary>
     /// Retreives a location in the database by location ID
@@ -29,10 +36,16 @@ public class LocationController : ControllerBase
     /// <returns> a location</returns>
    [HttpGet("{locationID}")]
     public ActionResult<Location> GetLocationById(int locationID)
-    {   var location = locationRepository.GetLocationById(locationID);
-        if (location == null)
-            return NotFound();
-        return locationRepository.GetLocationById(locationID);
+    {   
+        try
+        {
+            var location = locationRepository.GetLocationById(locationID);
+            return locationRepository.GetLocationById(locationID);
+        }
+        catch(EntityNotFoundException ex)
+        {
+            return NotFound(ex.Message);
+        }        
     }
 
     /// <summary>
@@ -43,10 +56,16 @@ public class LocationController : ControllerBase
     [HttpGet("building/{buildingID}")]
     public ActionResult <IEnumerable<Location>> GetLocationsByBuilding(int buildingID)
     {
+        try
+        {
         var locations = locationRepository.GetLocationsByBuilding(buildingID);
-        if (!locations.Any())
-            return NotFound();
         return Ok(locations);
+        }
+        catch(EntityNotFoundException ex)
+        {           
+            return NotFound();
+        }
+        
     }
 
     /// <summary>
@@ -62,9 +81,9 @@ public class LocationController : ControllerBase
             Location location = locationRepository.CreateLocation(request);
             return CreatedAtAction("CreateLocation", new { locationID = location.LocationID }, location);
         }
-        catch (Exception ex)
-        {
-            return StatusCode(500, ex.InnerException?.Message ?? ex.Message);
+        catch(EntityNotFoundException ex)
+        {           
+            return NotFound();
         }
     }
 }

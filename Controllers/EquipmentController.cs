@@ -38,6 +38,10 @@ public class EquipmentController : ControllerBase
         {
             return Ok(equipmentRepository.GetAllEquipment());
         }
+        catch (EntityNotFoundException ex)
+        {
+            return NotFound(ex.Message);
+        }
         catch (Exception ex)
         {
             return StatusCode(500, ex.InnerException?.Message ?? ex.Message);
@@ -50,9 +54,11 @@ public class EquipmentController : ControllerBase
         try
         {
             var equipment = equipmentRepository.GetEquipmentById(equipmentID);
-            if (equipment == null)
-                return NotFound();
             return Ok(equipment);
+        }
+        catch (EntityNotFoundException ex)
+        {
+            return NotFound(ex.Message);
         }
         catch (Exception ex)
         {
@@ -66,9 +72,11 @@ public class EquipmentController : ControllerBase
         try
         {
             var equipment = equipmentRepository.GetEquipmentByLocation(locationID);
-            if (!equipment.Any())
-                return NotFound();
             return Ok(equipment);
+        }
+       catch (EntityNotFoundException ex)
+        {
+            return NotFound(ex.Message);
         }
         catch (Exception ex)
         {
@@ -83,6 +91,10 @@ public class EquipmentController : ControllerBase
         {
             return Ok(equipmentRepository.GetUnassignedEquipment());
         }
+        catch (EntityNotFoundException ex)
+        {
+            return NotFound(ex.Message);
+        }
         catch (Exception ex)
         {
             return StatusCode(500, ex.InnerException?.Message ?? ex.Message);
@@ -95,9 +107,11 @@ public class EquipmentController : ControllerBase
         try
         {
             var equipment = equipmentRepository.ChangeEquipmentStatus(equipmentID, request);
-            if (equipment == null)
-                return NotFound();
             return Ok(equipment);
+        }
+       catch (EntityNotFoundException ex)
+        {
+            return NotFound(ex.Message);
         }
         catch (Exception ex)
         {

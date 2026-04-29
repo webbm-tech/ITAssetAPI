@@ -15,10 +15,15 @@ public class LocationRepository
     /// <returns>A IEnumerable containing all locations.</returns>
     public IEnumerable<Location> GetLocations()
     {
-        return iTAssetDbcontext.Locations
-        .Include(location => location.Building)
-        .Include(location => location.RoomType)
-        .ToList();
+        var locations = iTAssetDbcontext.Locations
+            .Include(location => location.Building)
+            .Include(location => location.RoomType)
+            .ToList();
+
+        if (!locations.Any())
+            throw new EntityNotFoundException("No locations were found.");
+
+        return locations;
     }
 
     /// <summary>
@@ -28,10 +33,15 @@ public class LocationRepository
     /// <returns> a location</returns>
     public Location GetLocationById(int locationID)
     {
-        return iTAssetDbcontext.Locations
-            .Include(location => location.Building)
-            .Include(location => location.RoomType)
-            .First(location => location.LocationID == locationID);
+        var location = iTAssetDbcontext.Locations
+            .Include(l => l.Building)
+            .Include(l => l.RoomType)
+            .FirstOrDefault(l => l.LocationID == locationID);
+
+        if (location == null)
+            throw new EntityNotFoundException($"Location with ID {locationID} was not found.");
+
+        return location;
     }
 
 
@@ -42,11 +52,16 @@ public class LocationRepository
     /// <returns>A IEnumerable containing all of the locations in a specified building</returns>
     public IEnumerable<Location> GetLocationsByBuilding(int buildingID)
     {
-        return iTAssetDbcontext.Locations
+        var locations = iTAssetDbcontext.Locations
             .Where(l => l.BuildingID == buildingID)
-            .Include(location => location.Building)
-            .Include(location => location.RoomType)
+            .Include(l => l.Building)
+            .Include(l => l.RoomType)
             .ToList();
+
+        if (!locations.Any())
+            throw new EntityNotFoundException($"No locations found for Building ID {buildingID}.");
+
+        return locations;
     }
 
 
