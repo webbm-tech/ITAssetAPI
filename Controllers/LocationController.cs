@@ -25,9 +25,9 @@ public class LocationController : ControllerBase
     /// <summary>
     /// Retrieves a location in the database by location ID.
     /// </summary>
-    /// <param name="locationID">The ID of the location.</param>
-    /// <returns>A location.</returns>
-    /// <exception cref="EntityNotFoundException">Thrown when no location with the given ID exists.</exception>
+    /// <param name="locationID"> The ID of the location.</param>
+    /// <returns> A location.</returns>
+    /// <exception cref="EntityNotFoundException"> Thrown when no location with the given ID exists.</exception>
     [HttpGet("{locationID}")]
     public ActionResult<Location> GetLocationById(int locationID)
     {
@@ -37,8 +37,8 @@ public class LocationController : ControllerBase
     /// <summary>
     /// Retrieves all locations in a specified building.
     /// </summary>
-    /// <param name="buildingID">ID of the building requested.</param>
-    /// <returns>IEnumerable containing all locations in a specified building.</returns>
+    /// <param name="buildingID"> ID of the building requested.</param>
+    /// <returns> IEnumerable containing all locations in a specified building.</returns>
     /// <exception cref="EntityNotFoundException">Thrown when no locations exist for the given building ID.</exception>
     [HttpGet("building/{buildingID}")]
     public ActionResult<IEnumerable<Location>> GetLocationsByBuilding(int buildingID)
@@ -49,8 +49,8 @@ public class LocationController : ControllerBase
     /// <summary>
     /// Saves a new location to the database, given a valid LocationCreateRequest.
     /// </summary>
-    /// <param name="request">The valid LocationCreateRequest to persist.</param>
-    /// <returns>The created Location with its ID.</returns>
+    /// <param name="request"> using Location Create Request.</param>
+    /// <returns> The created Location with its ID.</returns>
     [HttpPost]
     public ActionResult<Location> CreateLocation(LocationCreateRequest request)
     {

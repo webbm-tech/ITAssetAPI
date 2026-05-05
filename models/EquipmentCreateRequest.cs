@@ -1,6 +1,9 @@
 using System;
 using System.ComponentModel.DataAnnotations;
 
+/// <summary>
+/// Class  used to create a new piece of equipment
+/// </summary>
 public class EquipmentCreateRequest
 {
     [Required(ErrorMessage = "Equipment name is required.")]
