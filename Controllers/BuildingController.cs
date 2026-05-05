@@ -1,37 +1,35 @@
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
+[Route("[controller]")]
 public class BuildingController : ControllerBase
 {
-    private ITAssetDbContext iTAssetDbcontext;
+    private BuildingRepository buildingRepository;
 
-    public BuildingController (ITAssetDbContext context)
+    public BuildingController(BuildingRepository buildingRepository)
     {
-        this.iTAssetDbcontext = context;
+        this.buildingRepository = buildingRepository;
     }
 
-    [HttpPost ("building")]
-    public Building CreateBuilding (BuildingCreateRequest request)
+    [HttpGet]
+    public ActionResult<IEnumerable<Building>> GetAllBuildings()
+    {
+        return Ok(buildingRepository.GetAllBuildings());
+    }
+
+    [HttpGet("{buildingID}")]
+    public ActionResult<Building> GetBuildingById(int buildingID)
+    {
+        return Ok(buildingRepository.GetBuildingById(buildingID));
+    }
+
+    [HttpPost]
+    public ActionResult<Building> CreateBuilding(BuildingCreateRequest request)
     {
         if (!ModelState.IsValid)
-        {
-            throw new InvalidInputException("Invalid building create request", ModelState);
-        }
-        Building building = new Building();
-        building.BuildingName = request.BuildingName;
-        building.Abbreviation = request.Abbreviation;
+            throw new InvalidInputException("Invalid building create request.", ModelState);
 
-        iTAssetDbcontext.Buildings.Add(building);
-        iTAssetDbcontext.SaveChanges();
-
-        return building;
+        Building building = buildingRepository.CreateBuilding(request);
+        return CreatedAtAction(nameof(GetBuildingById), new { buildingID = building.BuildingID }, building);
     }
-
-    [HttpGet("/building/{buildingID}")]
-    public Building GetBuildingById(int buildingID)
-    {
-        return iTAssetDbcontext.Buildings.Find(buildingID);
-    }
-
-    
 }
