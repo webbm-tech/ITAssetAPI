@@ -12,7 +12,7 @@ public class BuildingRepository
     /// <summary>
     /// Retrieves all buildings in the database.
     /// </summary>
-    /// <returns>A list containing all buildings.</returns>
+    /// <returns> A list containing all buildings.</returns>
     /// <exception cref="EntityNotFoundException">Thrown when no buildings exist in the database.</exception>
     public List<Building> GetAllBuildings()
     {
@@ -27,8 +27,8 @@ public class BuildingRepository
     /// <summary>
     /// Retrieves a building in the database by building ID.
     /// </summary>
-    /// <param name="buildingID">The ID of the building.</param>
-    /// <returns>A building.</returns>
+    /// <param name="buildingID"> The ID of the building.</param>
+    /// <returns> A building.</returns>
     /// <exception cref="EntityNotFoundException">Thrown when no building with the given ID exists.</exception>
     public Building GetBuildingById(int buildingID)
     {
@@ -44,8 +44,8 @@ public class BuildingRepository
     /// <summary>
     /// Saves a new building to the database, given a valid BuildingCreateRequest.
     /// </summary>
-    /// <param name="request">The valid BuildingCreateRequest to persist.</param>
-    /// <returns>The created Building with its ID.</returns>
+    /// <param name="request"> Using Building Create Request.</param>
+    /// <returns> The created Building with its ID.</returns>
     public Building CreateBuilding(BuildingCreateRequest request)
     {
         Building building = new Building();

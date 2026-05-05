@@ -7,12 +7,12 @@ public class ITAssetDbContext : DbContext
     public DbSet<Building> Buildings {get; set;}
     public DbSet<Location> Locations {get; set;}
     public DbSet <RoomType> RoomTypes {get; set;}
-    
     public DbSet<EquipmentBrand> EquipmentBrands {get; set;}
     public DbSet<EquipmentStatus> EquipmentStatuses {get; set;}
     public DbSet<EquipmentType> EquipmentTypes {get; set;}
     public DbSet<Equipment> Equipment {get; set;}
 
+    //Dummy data to populate the database. Can be removed.
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<RoomType>().HasData(

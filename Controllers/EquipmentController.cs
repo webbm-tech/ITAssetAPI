@@ -9,30 +9,54 @@ public class EquipmentController : ControllerBase
     {
         this.equipmentRepository = equipmentRepository;
     }
+
+    /// <summary>
+    /// Get all equipment from the database
+    /// </summary>
+    /// <returns> an IEnumerable of equipment </returns>
     [HttpGet]
     public ActionResult<IEnumerable<Equipment>> GetAllEquipment()
     {
         return Ok(equipmentRepository.GetAllEquipment());
     }
 
+    /// <summary>
+    /// Search for a specific piece of equipment by ID.
+    /// </summary>
+    /// <param name="equipmentID"> The unique ID of the equipment. </param>
+    /// <returns> A record of a specific piece of equipment. </returns>
     [HttpGet("{equipmentID}")]
     public ActionResult<Equipment> GetEquipmentById(int equipmentID)
     {
         return Ok(equipmentRepository.GetEquipmentById(equipmentID));
     }
 
+    /// <summary>
+    /// Get all eqipment at a specific location
+    /// </summary>
+    /// <param name="locationID"> The unique ID of the location. </param>
+    /// <returns> An IEnumberable of the Equipment in the specific room. </returns>
     [HttpGet("location/{locationID}")]
     public ActionResult<IEnumerable<Equipment>> GetEquipmentByLocation(int locationID)
     {
         return Ok(equipmentRepository.GetEquipmentByLocation(locationID));
     }
 
+    /// <summary>
+    /// Get all equipment that doesn't have a location assigned to it.
+    /// </summary>
+    /// <returns> an IEnumberable of equipment considered "unassigned". </returns>
     [HttpGet("unassigned")]
     public ActionResult<IEnumerable<Equipment>> GetUnassignedEquipment()
     {
         return Ok(equipmentRepository.GetUnassignedEquipment());
     }
 
+    /// <summary>
+    /// Create a new piece of equipment
+    /// </summary>
+    /// <param name="request"> Using the create equipment request class. </param>
+    /// <returns> The new equipment record. </returns>
     [HttpPost]
     public ActionResult<Equipment> CreateEquipment(EquipmentCreateRequest request)
     {
@@ -40,117 +64,15 @@ public class EquipmentController : ControllerBase
         return CreatedAtAction(nameof(GetEquipmentById), new { equipmentID = equipment.EquipmentID }, equipment);
     }
 
+    /// <summary>
+    /// Updates the status of a specific peice of equipment.
+    /// </summary>
+    /// <param name="equipmentID"> The unique ID of the equipment. </param>
+    /// <param name="request"> Using the Equipment Status Request class </param>
+    /// <returns> The updated eqipment record. </returns>
     [HttpPut("{equipmentID}/status")]
     public ActionResult<Equipment> ChangeEquipmentStatusByID(int equipmentID, [FromBody] EquipmentStatusUpdateRequest request)
     {
         return Ok(equipmentRepository.ChangeEquipmentStatus(equipmentID, request));
     }
 }
-
-    /// <summary>
-    /// Saves a new equipment to the database, given a valid EquipmentCreateRequest.
-    /// </summary>
-    /// <param name="request">The valid EquipmentCreateRequest to persist.</param>
-    /// <returns>The created Equipment to return, with its ID.</returns>
-//     [HttpPost]
-//     public ActionResult<Equipment> CreateEquipment(EquipmentCreateRequest request)
-//     {
-//         try
-//         {
-//             Equipment equipment = equipmentRepository.CreateEquipment(request);
-//             return CreatedAtAction("CreateEquipment", new { equipmentID = equipment.EquipmentID }, equipment);
-//         }
-//         catch (Exception ex)
-//         {
-//             return StatusCode(500, ex.InnerException?.Message ?? ex.Message);
-//         }
-//     }
-
-//  [HttpGet]
-//     public ActionResult<IEnumerable<Equipment>> GetAllEquipment()
-//     {
-//         try
-//         {
-//             return Ok(equipmentRepository.GetAllEquipment());
-//         }
-//         catch (EntityNotFoundException ex)
-//         {
-//             return NotFound(ex.Message);
-//         }
-//         catch (Exception ex)
-//         {
-//             return StatusCode(500, ex.InnerException?.Message ?? ex.Message);
-//         }
-//     }
-
-//     [HttpGet("{equipmentID}")]
-//     public ActionResult<Equipment> GetEquipmentById(int equipmentID)
-//     {
-//         try
-//         {
-//             var equipment = equipmentRepository.GetEquipmentById(equipmentID);
-//             return Ok(equipment);
-//         }
-//         catch (EntityNotFoundException ex)
-//         {
-//             return NotFound(ex.Message);
-//         }
-//         catch (Exception ex)
-//         {
-//             return StatusCode(500, ex.InnerException?.Message ?? ex.Message);
-//         }
-//     }
-
-//     [HttpGet("location/{locationID}")]
-//     public ActionResult<IEnumerable<Equipment>> GetEquipmentByLocation(int locationID)
-//     {
-//         try
-//         {
-//             var equipment = equipmentRepository.GetEquipmentByLocation(locationID);
-//             return Ok(equipment);
-//         }
-//        catch (EntityNotFoundException ex)
-//         {
-//             return NotFound(ex.Message);
-//         }
-//         catch (Exception ex)
-//         {
-//             return StatusCode(500, ex.InnerException?.Message ?? ex.Message);
-//         }
-//     }
-
-//     [HttpGet("unassigned")]
-//     public ActionResult<IEnumerable<Equipment>> GetUnassignedEquipment()
-//     {
-//         try
-//         {
-//             return Ok(equipmentRepository.GetUnassignedEquipment());
-//         }
-//         catch (EntityNotFoundException ex)
-//         {
-//             return NotFound(ex.Message);
-//         }
-//         catch (Exception ex)
-//         {
-//             return StatusCode(500, ex.InnerException?.Message ?? ex.Message);
-//         }
-//     }
-
-//     [HttpPut("{equipmentID}/status")]
-//     public ActionResult<Equipment> ChangeEquipmentStatusByID(int equipmentID, [FromBody] EquipmentStatusUpdateRequest request)
-//     {
-//         try
-//         {
-//             var equipment = equipmentRepository.ChangeEquipmentStatus(equipmentID, request);
-//             return Ok(equipment);
-//         }
-//        catch (EntityNotFoundException ex)
-//         {
-//             return NotFound(ex.Message);
-//         }
-//         catch (Exception ex)
-//         {
-//             return StatusCode(500, ex.InnerException?.Message ?? ex.Message);
-//         }
-//     }
-// }
