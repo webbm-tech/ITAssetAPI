@@ -6,15 +6,9 @@ using System.ComponentModel.DataAnnotations;
 /// </summary>
 public class BuildingCreateRequest
 {
-    /// <summary>
-    /// Building name, a required field
-    /// </summary>
     [Required(ErrorMessage = "Building name is required.")]
     public required string BuildingName {get; set;}
     
-    /// <summary>
-    /// Building abbreviation, a required field
-    /// </summary>
     [Required(ErrorMessage = "Abbreviation is required.")]
     public required string Abbreviation {get; set;}
 }
