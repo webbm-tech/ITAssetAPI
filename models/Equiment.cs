@@ -6,35 +6,12 @@ using System.ComponentModel.DataAnnotations;
 /// </summary>
 public class Equipment
 {
-    /// <summary>
-    /// Unique equipment ID number
-    /// </summary>
     public int EquipmentID {get; set;}   
-
-    /// <summary>
-    /// Equipment name
-    /// </summary>
-    public string? EquipmentName {get; set;}
-
-    /// <summary>
-    /// Equipment Mode (e.g. Latitude 5550)
-    /// </summary>
-    public string? EquipmentModel {get; set;}
-
-    /// <summary>
-    /// Equipemnt Serial number 
-    /// </summary>
-    public string? SerialNumber {get; set;}
-
-    /// <summary>
-    /// Dell specific service tag number
-    /// </summary>
-    public string? ServiceTag {get; set;}
-
-    /// <summary>
-    /// Any other ID number a specific brand may use
-    /// </summary>
-    public string? OtherIDNumber {get;set;}
+    public string? EquipmentName {get; set;} 
+    public string? EquipmentModel {get; set;}  // Equipment Mode (e.g. Latitude 5550)
+    public string? SerialNumber {get; set;}  
+    public string? ServiceTag {get; set;}   // Dell specific service tag number    
+    public string? OtherIDNumber {get;set;} // Any other ID number a specific brand may use
     
     //Relational Data
     public int EquipmentTypeID {get;set;}
